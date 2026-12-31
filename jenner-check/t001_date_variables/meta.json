@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_date_variables",
+  "source_file": "DateVariables.sas",
+  "source_blob_sha": "256b098c1d794938321e0b8d630132bdc115ef1b",
+  "source_commit": "127032e9e8bf0f2f550b5ccdc9e0e32117dfa03d",
+  "notes": "MTLY_DATES macro and its call for October 2017, unmodified; prints the month-relative date globals."
+}

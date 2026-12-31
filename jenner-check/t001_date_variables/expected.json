@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-31T08:02:00.584194Z",
+  "_captured_run_id": "r_c69b174d21a64977b7f0e808980da4fd",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "201710",
+    "DATE'2017-10-31'",
+    "01OCT2017"
+  ],
+  "log_does_not_contain": [
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

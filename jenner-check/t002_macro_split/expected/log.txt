@@ -1,0 +1,85 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4
+5          *  Split's &orig into &num numbered files  ;
+6
+7          %macro split(orig, num);
+8
+9          %if %upcase(&orig) = %str(HELP) %then %do;
+10         		%put %nrstr(%%split%(orig	 =  name of dataset, );
+11         		%put %nrstr(       num =  number of output datasets, named &orig._1 - &orig._&num.%));
+12         		%end;
+13         	%else %do;
+14
+15                 data _null_;
+16                     if 0 then set &orig. nobs=count;
+17                     call symput('numobs',put(count,8.));
+18                     run;
+19                 %let n=%sysevalf(&numobs/&num,ceil);
+20                 data %do J=1 %to &num ; &orig._&J %end; ;
+21                     set &orig.;
+22                     %do I=1 %to &num;
+23                     if %eval(&n*(&i-1)) <_n_ <= %eval(&n*&I) then output &orig._&I;
+24                     %end;
+25                 run;
+26             %end;
+27         %mend split;
+28
+29         data work.orders;
+30           do id = 1 to 10;
+31             amount = id * 10;
+32             output;
+33           end;
+34         run;
+
+NOTE: The data set WORK.ORDERS has 10 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35
+36         %split(work.orders, 3);
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 10 observations read from the data set WORK.ORDERS.
+NOTE: The data set WORK.ORDERS_1 has 4 observations and 2 variables.
+NOTE: The data set WORK.ORDERS_2 has 4 observations and 2 variables.
+NOTE: The data set WORK.ORDERS_3 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+37
+38         proc print data=work.orders_1; run;
+
+NOTE: There were 4 observations read from the data set WORK.ORDERS_1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39         proc print data=work.orders_2; run;
+
+NOTE: There were 4 observations read from the data set WORK.ORDERS_2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40         proc print data=work.orders_3; run;
+
+NOTE: There were 2 observations read from the data set WORK.ORDERS_3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

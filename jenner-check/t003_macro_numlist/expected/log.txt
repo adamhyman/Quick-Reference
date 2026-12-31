@@ -1,0 +1,101 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          %MACRO NUMLIST(listwithdash);
+5            /*
+6                                                                     72nd col -->|
+7              Function: Generate the elements of a numbered list.
+8
+9                        For example, AA1-AA3 generates AA1 AA2 AA3
+10                       No prefix is necessary -- 1-3 generates 1 2 3.
+11
+12               Author: Ted Clay, M.S.
+13                     Clay Software & Statistics
+14                     tclay@ashlandhome.net  (541) 482-6435
+15               "Please keep, use and share this macro with this authorship note."
+16
+17            Parameter:
+18                ListWithDash -- text string containing a dash.
+19                    The text before the dash, and the text after the dash,
+20                    usually begin with a the same character string, called the
+21                    stem.  (The stem could be blank or null, as is the case of
+22                    number-dash-number.) After the common stem must be two
+23                    numbers.  The first number must be less than the second
+24                    number.  Leading zeroes on the numbers are preserved.
+25
+26           How it works: The listwithdash is parsed into _before and _after.
+27                  _before and _after are compared equal up to the length of the
+28                  "stem".  What is after the "stem" is assigned to _From and _to,
+29                  which must convert to numerics. Finally, the macro generates
+30                  stem followed by all the numbers from _from through _to
+31
+32           Examples:
+33              %numlist(3-6) generates 3 4 5 6.
+34              %numlist(1993-2004) generates 1993 1994 1995 1996 1997 1998 1999
+35                                            2000 2001 2002 2003 2004.
+36              %numlist(var8-var12) generates var8 var9 var10 var11 var12.
+37              %numlist(var08-var12) generates var08 var09 var10 var11 var12.
+38
+39           */
+40
+41         %local _before _after _length1 _length2 minlength samepos _pos
+42                _from _to i;
+43
+44           %let _before = %scan(%quote(&listwithdash),1,-);
+45           %let _after  = %scan(%quote(&listwithdash),2,-);
+46           %let _length1 = %length(%quote(&_before));
+47           %let _length2 = %length(%quote(&_after));
+48           %let minlength=&_length1;
+49           %if &_length2 < &minlength %then %let minlength=&_length2;
+50
+51         %*put before is &_before;
+52         %*put after is &_after;
+53         %*put minlength is &minlength;
+54           %* Stemlength should be just before the first number or the first
+55               unequal character;
+56           %let stemlength=0;
+57           %let foundit=0;
+58           %do _pos = 1 %to &minlength;
+59             %LET CHAR1=%upcase(%substr(%quote(&_before),&_pos,1));
+60             %LET CHAR2=%upcase(%substr(%quote(&_after ),&_pos,1));
+61             %if %index(1234567890,%QUOTE(&CHAR1)) GE 1 %then %let ISANUMBER=Y;
+62             %else %let isanumber=N;
+63
+64             %if &foundit=0 and
+65                  ( &isanumber=Y OR %quote(&CHAR1) NE %QUOTE(&CHAR2) )
+66                  %then %do;
+67                      %let stemlength=%EVAL(&_pos-1);
+68                      %*put   after assignment stemlength is &stemlength;
+69                      %let foundit=1;
+70                   %end;
+71           %end;
+72
+73           %if &stemlength=0 %then %let stem=;
+74           %else %let stem = %substr(&_before,1,&stemlength);
+75
+76           %let _from=%substr(&_before,%eval(&stemlength+1));
+77           %let _to  =%substr(&_after, %eval(&stemlength+1));
+78
+79         %IF %verify(&_FROM,1234567890)>0 or
+80             %verify(&_TO  ,1234567890)>0 %then
+81           %PUT ERROR in NUMLIST macro: Alphabetic prefixes are different;
+82
+83         %else %if &_from <= &_to %then
+84         %do _III_=&_from %to &_to;
+85             %LET _XXX_=&_iii_;
+86             %do _JJJ_=%length(&_iii_) %to %eval(%length(&_from)-1);
+87                 %let _XXX_=0&_XXX_;
+88             %end;
+89         %TRIM(&stem&_XXX_)
+90         %end;
+91         %else %PUT ERROR in NUMLIST macro: From "&_from" not <= To "&_to";
+92
+93         %MEND;
+94
+95         %put NUMLIST1=%numlist(3-6);
+96         %put NUMLIST2=%numlist(var08-var12);
+97         %put NUMLIST3=%numlist(1993-1997);
+NUMLIST1=3 4 5 6
+NUMLIST2=var08 var09 var10 var11 var12
+NUMLIST3=1993 1994 1995 1996 1997

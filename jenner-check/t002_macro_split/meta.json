@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_split",
+  "source_file": "Split.sas",
+  "source_blob_sha": "91421c4015c5079e1e7c6fbeab901c22df4861fc",
+  "source_commit": "127032e9e8bf0f2f550b5ccdc9e0e32117dfa03d",
+  "notes": "Split macro unmodified; caller added with a 10-row inline dataset split into 3."
+}
