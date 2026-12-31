@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_macro_numlist",
+  "source_file": "Do Over and Array - Numlist.sas",
+  "source_blob_sha": "98be1995e52997f99dbe6cfdf98e993e888caa8f",
+  "source_commit": "127032e9e8bf0f2f550b5ccdc9e0e32117dfa03d",
+  "notes": "Ted Clay's NUMLIST macro as kept in the repo, unmodified; caller added with three list ranges."
+}

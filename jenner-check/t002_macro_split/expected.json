@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-31T08:02:00.589528Z",
+  "_captured_run_id": "r_efd71ff79eeb499e803dbdef97a1bd18",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.ORDERS_1",
+    "The data set WORK.ORDERS_3"
+  ],
+  "log_does_not_contain": [
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
